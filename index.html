@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 29th Birthday Pavithiran</title>
+
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#050505;
+      color:#f5f5f5;
+      font-family:'Inter',sans-serif;
+      overflow-x:hidden;
+    }
+
+    /* FILM GRAIN */
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+      opacity:0.18;
+      pointer-events:none;
+      z-index:999;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+      position:fixed;
+      left:0;
+      top:0;
+      width:90px;
+      height:100vh;
+      background:rgba(0,0,0,0.85);
+      border-right:1px solid rgba(255,255,255,0.08);
+      z-index:100;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding:30px 20px;
+    }
+
+    .sidebar-logo{
+      writing-mode:vertical-rl;
+      transform:rotate(180deg);
+      font-size:0.8rem;
+      letter-spacing:3px;
+      color:#d9b46f;
+    }
+
+    .sidebar-links{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .sidebar-links a{
+      text-decoration:none;
+      color:#888;
+      font-size:0.75rem;
+      letter-spacing:2px;
+      transition:0.3s;
+    }
+
+    .sidebar-links a:hover{
+      color:#d9b46f;
+    }
+
+    /* GENERAL */
+
+    section{
+      min-height:100vh;
+      padding:100px 8% 100px 140px;
+      position:relative;
+    }
+
+    h1,h2,h3{
+      font-family:'Cormorant Garamond',serif;
+      font-weight:600;
+    }
+
+    .handwritten{
+      font-family:'Caveat',cursive;
+      color:#d9b46f;
+    }
+
+    /* HERO */
+
+    .hero{
+      display:flex;
+  align-items:center;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)),
+  url('Main.jpeg');
+
+  background-size:cover;
+  background-repeat:no-repeat;
+background-position:65% 30%;
+}
+    .hero-content{
+      max-width:750px;
+    }
+
+    .quote{
+      font-size:1rem;
+      color:#d0d0d0;
+      margin-bottom:30px;
+      line-height:1.8;
+      opacity:0.9;
+    }
+
+    .hero h1{
+      font-size:7rem;
+      line-height:0.9;
+      margin-bottom:20px;
+    }
+
+    .hero h1 span{
+      color:#6f8ba4;
+    }
+
+    .sub{
+      font-size:1.1rem;
+      letter-spacing:4px;
+      text-transform:uppercase;
+      color:#cfcfcf;
+      margin-bottom:40px;
+    }
+
+    .play-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:15px;
+      border:1px solid rgba(255,255,255,0.15);
+      padding:18px 30px;
+      background:rgba(255,255,255,0.05);
+      color:white;
+      text-decoration:none;
+      transition:0.4s;
+      backdrop-filter:blur(8px);
+    }
+
+    .play-btn:hover{
+      transform:translateY(-4px);
+      border-color:#d9b46f;
+    }
+
+    /* PAPER */
+
+    .paper{
+      background:#ede3d1;
+      color:#111;
+      padding:40px;
+      max-width:600px;
+      position:relative;
+      box-shadow:0 15px 40px rgba(0,0,0,0.35);
+      transform:rotate(-1deg);
+    }
+
+    .paper h2{
+      font-size:3rem;
+      margin-bottom:20px;
+      color:#111;
+    }
+
+    .paper ul{
+      line-height:2.3;
+      padding-left:20px;
+    }
+
+    .paper li{
+      margin-bottom:5px;
+    }
+
+    /* SPLIT SECTIONS */
+
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .image-box{
+      height:650px;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .overlay-text{
+      position:absolute;
+      bottom:40px;
+      right:40px;
+      font-size:2rem;
+      max-width:400px;
+      text-align:right;
+      line-height:1.5;
+    }
+
+    /* STATS */
+
+    .stats h2{
+      font-size:4rem;
+      margin-bottom:50px;
+    }
+
+    .stat{
+      margin-bottom:30px;
+    }
+
+    .stat-top{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:10px;
+      font-size:1rem;
+      letter-spacing:2px;
+    }
+
+    .bar{
+      height:10px;
+      background:#1a1a1a;
+    }
+
+    .fill{
+      height:100%;
+      background:#d9b46f;
+    }
+
+    /* LORE */
+
+    .lore{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .lore-list{
+      line-height:2.4;
+      color:#d3d3d3;
+      font-size:1.05rem;
+    }
+
+    .anime-box{
+      height:500px;
+      background:
+      linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.5)),
+      url('Stats.jpeg');
+
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+
+    .anime-quote{
+      position:absolute;
+  bottom:40px;
+  left:40px;
+  font-size:1.5rem;
+  max-width:400px;
+  line-height:1.7;
+    }
+
+    /* POLAROIDS */
+
+    .polaroids{
+      display:flex;
+      gap:40px;
+      flex-wrap:wrap;
+      margin-top:60px;
+    }
+
+    .polaroid{
+      width:260px;
+      background:#ede3d1;
+      color:#111;
+      padding:15px 15px 60px;
+      transform:rotate(-3deg);
+      box-shadow:0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    .polaroid img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+    }
+
+    .polaroid p{
+      text-align:center;
+      margin-top:20px;
+      font-size:1rem;
+    }
+
+    /* AWARDS */
+.news-full{
+  width:100%;
+  max-width:750px;
+  display:block;
+  margin:auto;
+  transform:rotate(1deg);
+  box-shadow:0 30px 60px rgba(0,0,0,0.5);
+  transition:0.4s ease;
+}
+
+.news-full:hover{
+  transform:rotate(0deg) scale(1.02);
+}
+
+.future-headlines{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+    /* FINAL */
+
+    .final{
+      text-align:center;
+      background:
+      linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)),
+      url('Final.jpeg');
+
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .final-content{
+      max-width:850px;
+    }
+
+    .final h2{
+      font-size:4.5rem;
+      margin-bottom:30px;
+      line-height:1.2;
+    }
+
+    .final p{
+      line-height:2;
+      font-size:1.15rem;
+      color:#ddd;
+    }
+
+    .birthday{
+      margin-top:60px;
+      font-size:2rem;
+      color:#d9b46f;
+      font-family:'Caveat',cursive;
+    }
+
+    .loading{
+      margin-top:20px;
+      letter-spacing:6px;
+      color:#8d8d8d;
+      animation:blink 1.4s infinite;
+    }
+
+    @keyframes blink{
+      0%{opacity:0.4;}
+      50%{opacity:1;}
+      100%{opacity:0.4;}
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .sidebar{
+        display:none;
+      }
+
+      section{
+        padding:80px 7%;
+      }
+
+      .hero h1{
+        font-size:3.3rem;
+      }
+	  
+	  .paper{
+  padding:30px;
+}
+
+.anime-quote{
+  font-size:1.1rem;
+  left:20px;
+  bottom:20px;
+}
+
+.overlay-text{
+  font-size:1.4rem;
+  right:20px;
+  bottom:20px;
+}
+
+.polaroids{
+  justify-content:center;
+}
+
+      .split,
+      .lore{
+        grid-template-columns:1fr;
+      }
+
+      .image-box,
+      .anime-box{
+        height:450px;
+      }
+
+      .final h2{
+        font-size:2.3rem;
+      }
+
+    }
+
+
+  </style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="bg-music" loop>
+  <source src="Thangapoovey.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+  <div class="sidebar-logo">
+    
+  </div>
+
+  <div class="sidebar-links">
+    <a href="#intro">INTRO</a>
+    <a href="#favorites">FAVOURITES</a>
+	<a href="#memories">MEMORIES</a>
+    <a href="#lore">LORE</a>
+	<a href="#stats">PROFILE</a>
+    <a href="#awards">FUTURE</a>
+    <a href="#final">FINALE</a>
+  </div>
+
+  <div style="font-size:0.7rem;color:#777;line-height:1.8;">
+ 
+  
+  </div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero" id="intro">
+
+  <div class="hero-content">
+
+    <div class="quote handwritten">
+      “Nee London po Paris po
+      <br>
+      Aana enne kalyanam pannite po”
+      <br><br>
+     <i> — OK Kanmani ♡ </i>
+    </div>
+
+    <h1>
+      Happiest 29th Birthday,
+      <br>
+      <span>Baby</span>
+    </h1>
+
+    <div class="sub">
+      A small dedication by 
+      <br>
+      Yours Truly...
+    </div>
+
+    <button class="play-btn" onclick="startExperience()">
+  ▶ PLAY
+</button>
+
+  </div>
+
+</section>
+
+<!-- FAVORITES -->
+
+<section id="favorites">
+
+  <div class="split">
+
+    <div class="paper">
+
+      <h2>
+        My Favourite Things
+        <br>
+        <span class="handwritten">About You</span>
+      </h2>
+
+      <ul>
+        <li>The way you always try to make me laugh or smile</li>
+        <li>Your voice. Always.</li>
+        <li>How you always always say yes to food</li>
+        <li>The facts/knowledge on the most random thing</li>
+        <li>How you make me feel loved when at my lowest</li>
+        <li>That cute mattikittene look with the side eye</li>
+        <li>Your heart. Your soul. You.</li>
+      </ul>
+
+    </div>
+
+    <div class="image-box"
+    style="background-image:
+    linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)),
+    url('Lore.jpeg');">
+
+      <div class="overlay-text handwritten">
+       "Herooo saaaarrrrrr"
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section id="memories">
+
+  <h2 style="font-size:4rem;">
+    Scenes From Previous Seasons
+  </h2>
+
+  <div class="polaroids">
+
+    <div class="polaroid" style="transform:rotate(2deg);">
+      <img src="26.jpeg">
+      <p>season 26 — Where it all started</p>
+    </div>
+
+    <div class="polaroid">
+      <img src="27.jpeg">
+      <p>season 27 — One of my favourite trips so far</p>
+    </div>
+
+    <div class="polaroid" style="transform:rotate(2deg);">
+      <img src="28.jpeg">
+      <p>season 28 — My baby in his favourite place</p>
+    </div>
+
+    <div class="polaroid" style="transform:rotate(-1deg);">
+      <img src="29.jpeg">
+      <p>season 29 — Still writing...</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LORE -->
+
+<section id="lore">
+
+  <div class="lore">
+
+    <div class="lore-list">
+
+      <h2 style="font-size:4rem;margin-bottom:40px;">
+        Rare Pavithiran Lore
+      </h2>
+
+      ♡ Known weakness: Me (Hehhehehe) But on a serious note, doubting yourself
+      <br><br>
+
+      ♡ Can survive on full battery phone, instagram & overthinking
+      <br><br>
+
+      ♡ Falls into random internet rabbit holes
+and returns with a full TED Talk for me
+      <br><br>
+
+      ♡ Special ability:
+      Turning ordinary moments into core memories
+      <br><br>
+
+      ♡ Believes in everyone more than himself
+    </div>
+
+    <div class="anime-box">
+
+      <div class="anime-quote handwritten">
+          Hello, handsome
+     
+
+        
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats" id="stats">
+
+  <h2>
+    How God Made You
+  </h2>
+
+  <div class="stat">
+    <div class="stat-top">
+      <span>Humor</span>
+      <span>92%</span>
+    </div>
+    <div class="bar">
+      <div class="fill" style="width:92%"></div>
+    </div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-top">
+      <span>Overthinking</span>
+      <span>100%</span>
+    </div>
+    <div class="bar">
+      <div class="fill" style="width:100%"></div>
+    </div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-top">
+      <span>Kind Heart & Generosity</span>
+      <span>95%</span>
+    </div>
+    <div class="bar">
+      <div class="fill" style="width:95%"></div>
+    </div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-top">
+      <span>Rage Baiting</span>
+      <span>99%</span>
+    </div>
+    <div class="bar">
+      <div class="fill" style="width:99%"></div>
+    </div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-top">
+      <span>Ability To Make Me Melt</span>
+      <span>∞</span>
+    </div>
+    <div class="bar">
+      <div class="fill" style="width:100%"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- AWARDS -->
+
+<section id="future-message">
+ <h2 style="font-size:4rem;">
+    A Small Reminder
+  </h2>
+  <br>
+  
+  <div class="split">
+
+    <!-- LEFT SIDE -->
+
+    <div class="paper" style="transform:rotate(-2deg);">
+
+      <h2>
+        A Note
+      
+        <span class="handwritten">for you</span>
+      </h2>
+
+      <div style="line-height:2.2;font-size:1.05rem;">
+
+    I know that lately,
+all that’s been on your mind
+is getting a job,
+earning money,
+figuring life out
+and wondering whether you’re doing enough.
+<br><br>
+
+And maybe to the rest of the world
+that’s all they see too.
+<br><br>
+
+A job title.
+A salary.
+A timeline.
+A measure of success.
+<br><br>
+
+But I hope this little website reminds you
+that to me,
+you have always been so much more than that.
+<br><br>
+
+You are your laugh.
+Your heart.
+Your patience.
+Your mind.
+Your out of sudden motivation.
+Your skill of ragebaiting.
+The way you care so deeply about other people.
+The way you still keep going even when things feel so hard.
+<br><br>
+
+That’s who you are to me.
+Not this phase.
+<br><br>
+
+And one day,
+you are going to make yourself,
+your family
+and everyone who loves you so so proud.
+<br><br>
+
+Not because of money alone,
+but because of the person you are becoming through all of this.
+<br><br>
+
+And I genuinely think
+we’re going to look back at this phase someday
+from somewhere happier and richer,
+and think
+"Andhe josiyakaran colleague sonnadhe unmaiya aache le"
+<br><br>
+
+and laugh because we had absolutely no idea back then
+that life was slowly working itself out for us all along.
+<br><br>
+
+<span class="handwritten" style="font-size:2rem;color:#111;">
+<i>-Ennode vaazhkai endre kathaiyile nee dhan ennakke pudiche plot twist-</i>
+</span>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div>
+
+    
+
+      <!-- NEWSPAPER 1 -->
+
+     <div class="future-headlines">
+
+  <h2 class="future-title">
+      ✦ FUTURE HEADLINES
+  </h2>
+<br>
+  <img src="News.png" class="news-full">
+
+</div>
+
+      
+
+    </div>
+
+  
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final" id="final">
+
+  <div class="final-content">
+
+   <h2>
+  Thank You
+  <br>
+  For Letting Me Love You.
+</h2>
+
+<p>
+
+  Maybe this website is just
+  a collection of random memories,
+  movie references,
+  and words.
+  <br><br>
+
+  But I think every part of it
+  somehow leads back to the same thing:
+  <br><br>
+
+  You.
+  <br><br>
+
+  The person who made ordinary days feel softer.
+  <br>
+  The person who somehow became
+  part of my everyday life
+  despite all the distance between us.
+  <br><br>
+
+  And even after all this time,
+  you still give me the butterflies.
+  <br><br>
+
+  I don’t know exactly what our future will look like yet.
+  <br><br>
+
+  But I do know that
+  meeting you
+  was one of the best things
+  that ever happened to me.
+
+</p>
+
+<div class="birthday">
+  Happy 29th Birthday, Baby ♡
+</div>
+
+<div class="loading">
+  TO BE CONTINUED...
+</div>
+
+  </div>
+
+</section>
+<script>
+
+function startExperience(){
+
+  const music = document.getElementById("bg-music");
+
+  music.play();
+
+  document.getElementById("favorites")
+    .scrollIntoView({
+      behavior: "smooth"
+    });
+
+}
+
+</script>
+</body>
+</html>
